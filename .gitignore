@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Backend
+ai-chat-backend/target/
+ai-chat-backend/data/
+ai-chat-backend/*.db
+ai-chat-backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+ai-chat-frontend/node_modules/
+ai-chat-frontend/dist/
+ai-chat-frontend/dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env / Secrets
+*.local
+.env
+.env.*

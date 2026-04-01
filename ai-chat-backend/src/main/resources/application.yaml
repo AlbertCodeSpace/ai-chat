@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: ai-chat-backend
+
+  # R2DBC 数据库配置
+  r2dbc:
+    url: r2dbc:h2:file:///./data/ai-chat?options=AUTO_SERVER=TRUE
+    username: sa
+    password:
+  # SQL 初始化
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  # Spring AI Ollama 配置
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3.5:9b
+
+# 自定义配置
+ai:
+  model:
+    no-think: frob/qwen3.5-instruct:9b
+    image: x/z-image-turbo:latest
+  prompt:
+    default: classpath:prompts/default.txt
+    no-think: classpath:prompts/no-think.txt
+  tool:
+    tavily:
+      api-key: ${TAVILY_API_KEY:your-tavily-api-key}  # 替换为你的 Key，或设置环境变量 TAVILY_API_KEY
+
+# JWT 配置
+jwt:
+  secret: ${JWT_SECRET:your-jwt-secret-key-at-least-32-chars}  # 替换为你的密钥，或设置环境变量 JWT_SECRET
+  expiration: 86400000 # 24 小时（毫秒）
+
+server:
+  port: 8080
